@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rotonda Antwort-Generator · Anmeldepostfach</title>
+  <style>
+    :root{
+      --tuerkis:#A2C7C7; --tuerkis-dark:#7FAEAE; --tuerkis-soft:#E3EEEE; --grau:#F3F4F5;
+      --text:#2B2F33; --muted:#5F666D; --line:#D9DEE2; --white:#FFFFFF;
+      --danger:#9B3A2E; --dangerBg:#F8E4E0; --ok:#2F6B5E; --okBg:#E3EEEE;
+      --shadow:0 12px 32px rgba(43,47,51,.08); --radius:20px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;background:var(--grau);color:var(--text);line-height:1.45;min-height:100vh}
+    .wrap{max-width:1240px;margin:0 auto;padding:34px 20px 58px}
+    header{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-bottom:22px}
+    .hero,.info,.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .hero{padding:28px;border-top:6px solid var(--tuerkis)}.info{padding:28px}
+    .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--tuerkis-dark);font-weight:700;margin-bottom:10px}
+    h1{font-size:38px;line-height:1.06;margin:0 0 6px;color:var(--text)} h2{font-size:22px;margin:0 0 12px} h3{font-size:16px;margin:20px 0 8px;color:var(--text)}
+    .info ol{margin:0;padding-left:20px;color:var(--muted);font-size:15px}.info li{margin:4px 0}
+    .badge{display:inline-flex;margin-top:14px;background:var(--tuerkis-soft);border:1px solid var(--tuerkis);border-radius:999px;padding:7px 12px;color:var(--text);font-weight:700;font-size:13px}
+    .grid{display:grid;grid-template-columns:440px 1fr;gap:22px;align-items:start}.panel{padding:22px}
+    label{display:block;font-size:14px;font-weight:700;color:var(--text);margin:14px 0 7px}
+    input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--text);padding:12px 13px;font-size:15px;outline:none;font-family:inherit}
+    textarea{min-height:96px;resize:vertical}
+    #mail{min-height:260px}
+    input:focus,textarea:focus,select:focus{border-color:var(--tuerkis-dark);box-shadow:0 0 0 4px rgba(162,199,199,.35)}
+    .hint{font-size:13px;color:var(--muted);margin-top:7px}
+    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .btn{border:0;border-radius:999px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:14px;font-family:inherit}
+    .primary{background:var(--tuerkis);color:var(--text)}.primary:hover{background:var(--tuerkis-dark)}
+    .secondary{background:var(--grau);color:var(--text);border:1px solid var(--line)}.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+    .btn[disabled]{opacity:.55;cursor:not-allowed}
+    details{margin-top:14px;border:1px solid var(--line);background:var(--grau);border-radius:14px;padding:12px 14px} summary{cursor:pointer;font-weight:700;color:var(--text)}
+    .status{display:none;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--grau);color:var(--text);font-size:14px}.status.show{display:block}.status.err{background:var(--dangerBg);color:var(--danger)}.status.ok{background:var(--okBg);color:var(--ok)}
+    .meta{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+    .chip{font-size:13px;border-radius:999px;background:var(--tuerkis-soft);border:1px solid var(--tuerkis);padding:6px 11px;color:var(--text);font-weight:700}
+    .chip.low{background:var(--dangerBg);border-color:#E5B9B1;color:var(--danger)}
+    .anliegen{background:var(--grau);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--text);margin-bottom:12px}
+    .warn{background:var(--dangerBg);border:1px solid #E5B9B1;color:var(--danger);border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:12px}
+    #antwort{min-height:340px;font-size:15px;line-height:1.55;color:#000}
+    .list{margin:0;padding-left:20px;font-size:15px}.list li{margin:4px 0}
+    .ph{display:inline-block;background:#FFF3C4;border:1px solid #E8D48A;border-radius:8px;padding:2px 7px;margin:3px 4px 0 0;font-size:14px}
+    .empty{color:var(--muted);font-size:16px;padding:40px 10px;text-align:center}
+    .loader{display:inline-block;width:14px;height:14px;border:2px solid rgba(43,47,51,.25);border-top-color:var(--text);border-radius:50%;animation:spin .8s linear infinite;margin-right:8px;vertical-align:-2px}@keyframes spin{to{transform:rotate(360deg)}}
+    .footer{font-size:13px;color:var(--muted);margin-top:16px}.hidden{display:none!important}
+    @media(max-width:980px){header,.grid{grid-template-columns:1fr}h1{font-size:30px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <section class="hero">
+      <div class="eyebrow">Rotonda Business Club</div>
+      <h1>Antwort-Generator Anmeldepostfach</h1>
+      <span class="badge" id="standBadge">Wissensstand: –</span>
+    </section>
+    <aside class="info">
+      <h2>So geht's</h2>
+      <ol>
+        <li>Mail in Outlook öffnen, Text markieren und kopieren</li>
+        <li>Links einfügen, fehlende Infos ergänzen (Betrag, Link …)</li>
+        <li>„Antwort erstellen“ klicken</li>
+        <li>Gelb markierte Platzhalter ersetzen, Text prüfen</li>
+        <li>Kopieren, in Outlook als Antwort einfügen, senden</li>
+      </ol>
+    </aside>
+  </header>
+
+  <main class="grid">
+    <section class="panel">
+      <label for="mail">Eingegangene Mail</label>
+      <textarea id="mail" placeholder="Hier die komplette Mail einfügen, inklusive Name und Signatur des Absenders."></textarea>
+
+      <label for="zusatz">Was die KI nicht wissen kann (optional)</label>
+      <textarea id="zusatz" placeholder="z. B. Eventname und Datum, Betrag 49 €, Zahlungslink, ist Mitglied, Rückerstattung bereits veranlasst …"></textarea>
+      <div class="hint">Alles, was hier fehlt, erscheint im Entwurf als [Platzhalter].</div>
+
+      <label for="typ">Anfragetyp</label>
+      <select id="typ"><option value="auto">Automatisch erkennen</option></select>
+
+      <div class="btns">
+        <button class="btn primary" id="generate"><span id="genLabel">Antwort erstellen</span></button>
+        <button class="btn ghost" id="reset">Neu beginnen</button>
+      </div>
+      <div class="status" id="status"></div>
+
+      <details id="settings">
+        <summary>Einstellungen · API-Key</summary>
+        <label for="apiKey">Google AI Studio API-Key</label>
+        <input id="apiKey" type="password" placeholder="AIza..." autocomplete="off" />
+        <div class="hint">Derselbe Key wie im Kommunikationsgenerator. Er wird nur lokal in diesem Browser gespeichert.</div>
+        <div class="btns">
+          <button class="btn secondary" id="saveKey">Key speichern</button>
+          <button class="btn ghost" id="clearKey">Key löschen</button>
+        </div>
+      </details>
+      <p class="footer">Keine Kontonummern, Kreditkartendaten oder Gesundheitsdetails einfügen. Der Generator sendet nichts selbst.</p>
+    </section>
+
+    <section class="panel">
+      <div id="empty" class="empty">Hier erscheint Ihr Antwortentwurf.</div>
+      <div id="results" class="hidden">
+        <div class="meta" id="meta"></div>
+        <div class="anliegen" id="anliegen"></div>
+        <div class="warn hidden" id="warn"></div>
+
+        <label for="antwort">Antwortentwurf (direkt bearbeitbar)</label>
+        <textarea id="antwort"></textarea>
+        <div id="phBox" class="hidden" style="margin-top:8px"><span class="hint">Noch zu ersetzen: </span><span id="phList"></span></div>
+
+        <div class="btns">
+          <button class="btn primary" id="copy">Text kopieren</button>
+        </div>
+
+        <h3>Intern noch zu tun</h3>
+        <ul class="list" id="todos"></ul>
+
+        <h3>Anpassen</h3>
+        <input id="wunsch" placeholder="z. B. kürzer, förmlicher, Rückerstattung schon erledigt erwähnen …" />
+        <div class="btns">
+          <button class="btn secondary" id="regenerate"><span id="regLabel">Neu formulieren</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="wissen.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const W=window.ROTONDA_WISSEN;
+const KEY_NAME='rotonda_gemini_key';
+let last=null;
+
+// Initialisierung
+if(!W){setStatus('Die Wissensdatei (wissen.js) wurde nicht gefunden. Bitte im selben Ordner wie index.html ablegen.','err')}
+else{
+  $('standBadge').textContent='Wissensstand: '+W.stand+' · '+W.vorlagen.length+' Vorlagen';
+  W.vorlagen.forEach(v=>{const o=document.createElement('option');o.value=v.id;o.textContent=v.id+' · '+v.name;$('typ').appendChild(o)});
+}
+const savedKey=localStorage.getItem(KEY_NAME);
+if(savedKey){$('apiKey').value=savedKey}else{$('settings').open=true}
+
+function setStatus(msg,kind){const s=$('status');s.textContent=msg;s.className='status show'+(kind?' '+kind:'')}
+function clearStatus(){$('status').className='status'}
+
+$('saveKey').addEventListener('click',()=>{const k=$('apiKey').value.trim();if(!k){setStatus('Bitte zuerst einen API-Key einfügen.','err');return}localStorage.setItem(KEY_NAME,k);setStatus('API-Key wurde lokal gespeichert.','ok')});
+$('clearKey').addEventListener('click',()=>{localStorage.removeItem(KEY_NAME);$('apiKey').value='';setStatus('API-Key wurde gelöscht.','ok')});
+
+function buildPrompt(mail,zusatz,typ,wunsch,vorher){
+  const vorlagen=W.vorlagen.map(v=>`### ${v.id} · ${v.name}\nWann: ${v.wann}\nVorlage:\n${v.text}${v.variante?`\nVariante: ${v.variante}`:''}\nIntern: ${(v.intern||[]).join('; ')||'–'}`).join('\n\n');
+  const zust=W.zustaendigkeiten.map(z=>`- ${z.thema}: ${z.wer}`).join('\n');
+  return `Du schreibst Antwortentwürfe für das Postfach anmeldung@rotonda.de des Rotonda Business Clubs (Business-Netzwerk mit Events in Köln, Düsseldorf, München, Hamburg, Berlin, Frankfurt, Stuttgart).
+
+## Tonalität
+${W.ton.map(t=>'- '+t).join('\n')}
+
+## Feste Regeln
+${W.regeln.map(r=>'- '+r).join('\n')}
+
+## Fälle, die ein Mensch entscheidet (dann trotzdem einen vorsichtigen Entwurf schreiben, aber nichts zusagen)
+${W.menschEntscheidet.map(r=>'- '+r).join('\n')}
+
+## Zuständigkeiten intern
+${zust}
+
+## Vorlagen
+${vorlagen}
+
+## Aufgabe
+1. Lies die eingegangene Mail. Erkenne Absender (Name, Anrede) und das Anliegen. Achtung: Abmeldung und Anmeldung nicht verwechseln.
+2. ${typ==='auto'?'Ordne die Mail der passendsten Vorlage zu. Passt keine, nutze "Sonstiges".':'Nutze Vorlage '+typ+'.'}
+3. Schreibe die Antwort auf Basis der Vorlage, angepasst an die konkrete Mail. Übernimm Fakten aus der Mail und aus den Zusatzinfos. Erfinde nichts, setze sonst [Platzhalter].
+4. Keine Grußformel, keine Signatur.
+${vorher?`\n## Bisheriger Entwurf\n${vorher}\n\n## Änderungswunsch\n${wunsch||'Bitte neu und etwas anders formulieren.'}\nÜberarbeite den Entwurf entsprechend.`:''}
+
+## Eingegangene Mail
+"""
+${mail}
+"""
+
+## Zusatzinfos vom Team
+${zusatz||'(keine)'}
+
+Antworte ausschließlich als JSON mit diesen Feldern:
+{"vorlage_id":"V1 bis V16 oder Sonstiges","vorlage_name":"kurzer Name","anliegen":"Anliegen in einem Satz","mensch_entscheidet":true/false,"grund":"nur wenn mensch_entscheidet true: warum und an wen","antwort":"der fertige Antworttext mit Zeilenumbrüchen","interne_todos":["..."],"sicherheit":"hoch|mittel|niedrig"}`;
+}
+
+async function callGemini(prompt,temp=.3){
+  const key=$('apiKey').value.trim()||localStorage.getItem(KEY_NAME);
+  if(!key){$('settings').open=true;throw new Error('Bitte einmalig einen Google AI Studio API-Key hinterlegen (unter Einstellungen).')}
+  const endpoint=`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
+  const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:temp,responseMimeType:'application/json'}})});
+  const data=await res.json();
+  if(!res.ok) throw new Error(data?.error?.message||'Die KI-Ausgabe konnte nicht erstellt werden.');
+  const text=(data?.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('\n');
+  return parseJson(text);
+}
+function parseJson(text){try{return JSON.parse(text)}catch(e){const m=String(text).match(/\{[\s\S]*\}/);if(m)return JSON.parse(m[0]);throw new Error('Die KI-Ausgabe konnte nicht gelesen werden. Bitte erneut versuchen.')}}
+
+function placeholders(t){return [...new Set((t.match(/\[[^\]\n]{1,60}\]/g)||[]))]}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function render(r){
+  last=r;
+  $('empty').classList.add('hidden');$('results').classList.remove('hidden');
+  const sich=(r.sicherheit||'').toLowerCase();
+  $('meta').innerHTML=`<span class="chip">${esc(r.vorlage_id||'?')} · ${esc(r.vorlage_name||'')}</span>`+(sich?`<span class="chip ${sich==='niedrig'?'low':''}">Sicherheit: ${esc(sich)}</span>`:'');
+  $('anliegen').innerHTML='<b>Anliegen:</b> '+esc(r.anliegen||'');
+  if(r.mensch_entscheidet){$('warn').classList.remove('hidden');$('warn').innerHTML='<b>Bitte persönlich entscheiden:</b> '+esc(r.grund||'Sonderfall laut Playbook.')}else{$('warn').classList.add('hidden')}
+  $('antwort').value=r.antwort||'';
+  updatePh();
+  const todos=Array.isArray(r.interne_todos)?r.interne_todos:[];
+  $('todos').innerHTML=(todos.length?todos:['Nichts weiter']).map(t=>'<li>'+esc(t)+'</li>').join('')+'<li>Bei externen Antworten BCC an die HubSpot-Adresse</li>';
+}
+function updatePh(){const p=placeholders($('antwort').value);$('phBox').classList.toggle('hidden',!p.length);$('phList').innerHTML=p.map(x=>'<span class="ph">'+esc(x)+'</span>').join('')}
+$('antwort').addEventListener('input',updatePh);
+
+function busy(btn,label,on,text){$(btn).disabled=on;$(label).innerHTML=on?'<span class="loader"></span>'+text:text}
+
+$('generate').addEventListener('click',async()=>{
+  const mail=$('mail').value.trim();
+  if(mail.length<20){setStatus('Bitte zuerst die eingegangene Mail einfügen.','err');return}
+  clearStatus();busy('generate','genLabel',true,'Entwurf wird erstellt …');
+  try{render(await callGemini(buildPrompt(mail,$('zusatz').value.trim(),$('typ').value)));setStatus('Entwurf erstellt. Bitte prüfen, bevor Sie ihn senden.','ok')}
+  catch(e){setStatus(e.message,'err')}
+  finally{busy('generate','genLabel',false,'Antwort erstellen')}
+});
+$('regenerate').addEventListener('click',async()=>{
+  if(!last)return;
+  busy('regenerate','regLabel',true,'Wird überarbeitet …');
+  try{render(await callGemini(buildPrompt($('mail').value.trim(),$('zusatz').value.trim(),$('typ').value,$('wunsch').value.trim(),$('antwort').value),.5));$('wunsch').value='';setStatus('Entwurf überarbeitet.','ok')}
+  catch(e){setStatus(e.message,'err')}
+  finally{busy('regenerate','regLabel',false,'Neu formulieren')}
+});
+$('copy').addEventListener('click',async()=>{
+  const t=$('antwort').value;
+  try{await navigator.clipboard.writeText(t)}catch(e){$('antwort').select();document.execCommand('copy')}
+  const p=placeholders(t);
+  setStatus(p.length?'Kopiert. Achtung: Es sind noch '+p.length+' Platzhalter im Text.':'Kopiert. Jetzt in Outlook als Antwort einfügen.',p.length?'err':'ok');
+});
+$('reset').addEventListener('click',()=>{['mail','zusatz','wunsch','antwort'].forEach(i=>$(i).value='');$('typ').value='auto';last=null;$('results').classList.add('hidden');$('empty').classList.remove('hidden');clearStatus()});
+
+// Für Tests
+window.__ag={buildPrompt,parseJson,placeholders,render};
+</script>
+</body>
+</html>
