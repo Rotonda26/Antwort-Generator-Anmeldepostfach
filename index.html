@@ -108,10 +108,11 @@
 
         <label for="antwort">Antwortentwurf (direkt bearbeitbar)</label>
         <textarea id="antwort"></textarea>
+        <details style="margin-top:10px"><summary>Signatur (wird beim Kopieren automatisch angehängt)</summary><div id="sigPreview" style="margin-top:10px;font-size:14px"></div></details>
         <div id="phBox" class="hidden" style="margin-top:8px"><span class="hint">Noch zu ersetzen: </span><span id="phList"></span></div>
 
         <div class="btns">
-          <button class="btn primary" id="copy">Text kopieren</button>
+          <button class="btn primary" id="copy">Text inkl. Signatur kopieren</button>
         </div>
 
         <h3>Intern noch zu tun</h3>
@@ -344,6 +345,39 @@ async function callGemini(prompt,temp=.3){
 }
 function parseJson(text){try{return JSON.parse(text)}catch(e){const m=String(text).match(/\{[\s\S]*\}/);if(m)return JSON.parse(m[0]);throw new Error('Die KI-Ausgabe konnte nicht gelesen werden. Bitte erneut versuchen.')}}
 
+
+// ===== SIGNATUR =====
+const SIG_TEXT=`Herzliche Grüße
+Rotonda Team
+anmeldung@rotonda.de
+
+Rotonda Business-Club Network GmbH
+Salierring 32, 50677 Köln
+www.rotonda.de
+M +49 221 2919 44 -00
+
+www.rotonda.de | LinkedIn: Rotonda Business Club | Instagram: @rotonda.business.club
+
+Unsere Standorte:  Berlin • Düsseldorf • Frankfurt • Hamburg • Köln • München • Stuttgart
+Sitz der Gesellschaft: Köln • Amtsgericht: Köln HRB 119452 • Geschäftsführerin: Sabine Falke`;
+const SIG_HTML=`<p style="margin:0">Herzliche Grüße</p>
+<p style="margin:0">Rotonda Team</p>
+<p style="margin:0"><a href="mailto:anmeldung@rotonda.de">anmeldung@rotonda.de</a></p>
+<p style="margin:0">&nbsp;</p>
+<p style="margin:0"><b>Rotonda Business-Club Network GmbH</b></p>
+<p style="margin:0">Salierring 32, 50677 Köln</p>
+<p style="margin:0"><a href="https://www.rotonda.de">www.rotonda.de</a></p>
+<p style="margin:0">M <a href="tel:+4922129194400">+49 221 2919 44 -00</a></p>
+<p style="margin:0">&nbsp;</p>
+<p style="margin:0"><a href="https://www.rotonda.de">www.rotonda.de</a> | <b>LinkedIn</b>: <a href="https://www.linkedin.com/company/rotonda-business-club">Rotonda Business Club</a> | <b>Instagram</b>: <a href="https://www.instagram.com/rotonda_business_club/">@rotonda.business.club</a></p>
+<p style="margin:0">&nbsp;</p>
+<p style="margin:0"><b>Unsere Standorte:</b>&nbsp; <b>Berlin • Düsseldorf • Frankfurt • Hamburg • Köln • München • Stuttgart</b></p>
+<p style="margin:0">Sitz der Gesellschaft: Köln • Amtsgericht: Köln HRB 119452 • Geschäftsführerin: Sabine Falke</p>`;
+function mailHtml(t){
+  const body=t.split(/\n{2,}/).map(par=>'<p style="margin:0 0 11pt 0">'+esc(par).replace(/\n/g,'<br>')+'</p>').join('');
+  return '<div style="font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#000">'+body+SIG_HTML+'</div>';
+}
+
 function placeholders(t){return [...new Set((t.match(/\[[^\]\n]{1,60}\]/g)||[]))]}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 
@@ -380,13 +414,19 @@ $('regenerate').addEventListener('click',async()=>{
   finally{busy('regenerate','regLabel',false,'Neu formulieren')}
 });
 $('copy').addEventListener('click',async()=>{
-  const t=$('antwort').value;
-  try{await navigator.clipboard.writeText(t)}catch(e){$('antwort').select();document.execCommand('copy')}
+  const t=$('antwort').value.trim();
+  const plain=t+'\n\n'+SIG_TEXT;
+  try{
+    if(window.ClipboardItem&&navigator.clipboard.write){
+      await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([mailHtml(t)],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]);
+    }else{await navigator.clipboard.writeText(plain)}
+  }catch(e){const ta=document.createElement('textarea');ta.value=plain;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
   const p=placeholders(t);
-  setStatus(p.length?'Kopiert. Achtung: Es sind noch '+p.length+' Platzhalter im Text.':'Kopiert. Jetzt in Outlook als Antwort einfügen.',p.length?'err':'ok');
+  setStatus(p.length?'Kopiert inkl. Signatur. Achtung: Es sind noch '+p.length+' Platzhalter im Text.':'Kopiert inkl. Signatur. Jetzt in Outlook als Antwort einfügen.',p.length?'err':'ok');
 });
 $('reset').addEventListener('click',()=>{['mail','zusatz','wunsch','antwort'].forEach(i=>$(i).value='');$('typ').value='auto';last=null;$('results').classList.add('hidden');$('empty').classList.remove('hidden');clearStatus()});
 
+$('sigPreview').innerHTML=SIG_HTML;
 // Für Tests
 window.__ag={buildPrompt,parseJson,placeholders,render};
 </script>
