@@ -55,7 +55,6 @@
     <section class="hero">
       <div class="eyebrow">Rotonda Business Club</div>
       <h1>Antwort-Generator Anmeldepostfach</h1>
-      <span class="badge" id="standBadge">Wissensstand: –</span>
     </section>
     <aside class="info">
       <h2>So geht's</h2>
@@ -128,7 +127,153 @@
   </main>
 </div>
 
-<script src="wissen.js"></script>
+<script>
+/* ===== WISSEN (wird regelmäßig aktualisiert) ===== */
+/* Wissensdatei Antwort-Generator Anmeldepostfach
+   Stand: 30.11.2026 · Quelle: Antwort-Playbook Anmeldepostfach (Auswertung gesendete Mails anmeldung@rotonda.de)
+   Diese Datei wird regelmäßig aktualisiert. Das Programm (index.html) bleibt dabei unverändert. */
+window.ROTONDA_WISSEN = {
+  stand: "30.11.2026",
+
+  ton: [
+    "Sie-Ansprache. Nicht gendern. Kurze, klare Sätze. 3 bis 6 Sätze pro Antwort.",
+    "Anrede Mitglieder und bekannte Kontakte: 'Liebe Frau [Nachname],' / 'Lieber Herr [Nachname],'.",
+    "Anrede Erstkontakt, Zahlungsforderung (Ausfallpauschale, Nachberechnung) und Beschwerde: 'Sehr geehrte Frau [Nachname],' / 'Sehr geehrter Herr [Nachname],'.",
+    "Ist unklar, ob Mitglied oder bekannter Kontakt: 'Liebe Frau / Lieber Herr' verwenden.",
+    "Titel wie 'Dr.' immer übernehmen. Namen exakt so schreiben wie in der Mail des Absenders.",
+    "Nach der Anrede klein weiter: 'vielen Dank für Ihre Nachricht.'",
+    "Aufbau: Anrede, Dank in einem Satz, Anliegen kurz in eigenen Worten bestätigen, Lösung oder was erledigt ist, nächster Schritt mit Link, Frist oder Ansprechperson, positiver Ausblick.",
+    "'wir' für Regeln und Team, 'ich' für eine konkrete Handlung ('Ich habe Sie von der Liste genommen.').",
+    "Regeln immer kurz begründen, z. B. 'Da die Plätze begrenzt sind und wir sie verbindlich reservieren, ...'. Nicht schreiben 'Leider haben wir keinen Einfluss'.",
+    "Bei Fehlern auf unserer Seite: kurz entschuldigen und sagen, was behoben ist. Keine langen Erklärungen.",
+    "Keine Emojis. Keine Floskeln wie 'Ich hoffe, das hilft'.",
+    "Keine Grußformel und keine Signatur schreiben. Die Outlook-Signatur ergänzt 'Herzliche Grüße' und den Namen."
+  ],
+
+  regeln: [
+    "Stornierung ist bis 48 Stunden vor Veranstaltungsbeginn kostenfrei. Bereits gezahlte Beträge werden erstattet, dazu gibt es einen Beleg bzw. eine Gutschrift, keine separate Stornorechnung.",
+    "Absage innerhalb von 48 Stunden vor Beginn: keine Erstattung.",
+    "Wer angemeldet ist, nicht erscheint und nicht absagt (No-Show), erhält eine Ausfallpauschale per Zahlungslink. Der Betrag hängt von der Veranstaltung ab und wird nie erfunden.",
+    "Nicht-Mitglieder melden sich über Eventbrite an. Zahlung und Rechnung laufen dort. Die Rechnung kommt nach der Zahlung automatisch von Eventbrite. Eine Rechnung vorab stellt Rotonda nicht aus.",
+    "Namen oder Rechnungsdaten einer Eventbrite-Buchung ändert der Gast selbst: bei Eventbrite mit der Bestell-E-Mail anmelden, unter 'Tickets' die Bestellung öffnen, über 'Bearbeiten' ändern, Rechnung neu herunterladen.",
+    "Mitgliedsnummern sind persönlich und nicht übertragbar. Ohne gültige eigene Nummer gilt der Gästepreis.",
+    "Als Nicht-Mitglied kann man bis zu dreimal an Veranstaltungen teilnehmen.",
+    "Die Anmeldung erfolgt auf der Veranstaltungsseite. Ganz unten stehen die Anmeldung für Mitglieder, für Nicht-Mitglieder und das Formular für Begleitpersonen.",
+    "Kurzfristige Teilnahme: Zahlungslink schicken. Nach Zahlungseingang steht die Person auf der Teilnehmerliste und bekommt die Teilnahme-Mail.",
+    "Nachberechnung bei Nicht-Mitgliedern nach Teilnahme: Zahlung per Zahlungslink innerhalb von drei Tagen.",
+    "Rechnungen gehen an die E-Mail-Adresse, mit der die Person angemeldet wurde.",
+    "Rechnungsadresse ändern: anbieten, die Ergänzung handschriftlich mit Firmenstempel vorzunehmen, und fragen, ob die Adresse dauerhaft hinterlegt werden soll.",
+    "Beträge, Daten, Uhrzeiten, Orte, Links und Namen von Kolleginnen niemals erfinden. Fehlt etwas, Platzhalter in eckigen Klammern setzen, z. B. [Betrag], [Zahlungslink], [Datum]."
+  ],
+
+  menschEntscheidet: [
+    "Beschwerden oder Unzufriedenheit, auch höflich formuliert",
+    "Kulanzwünsche: Erstattung innerhalb der 48 Stunden, Erlass einer Ausfallpauschale, Sonderpreise",
+    "Absagen oder Verschiebungen von Veranstaltungen durch Rotonda",
+    "Fehlerhaft versendete Systemmails (mehrere Betroffene)",
+    "Speaker, Partner, Sponsoren",
+    "Interesse an einer Mitgliedschaft",
+    "Datenlöschung und Datenschutz",
+    "Unklarer Zahlungsstatus"
+  ],
+
+  zustaendigkeiten: [
+    { thema: "Events Köln", wer: "Janina Vensky" },
+    { thema: "Events München", wer: "Yvonne Eckert, Natalie Bräuninger" },
+    { thema: "Events Düsseldorf", wer: "Sabine Falke" },
+    { thema: "Events Hamburg", wer: "Katja Zieroth" },
+    { thema: "Immobilien und SphereRaum", wer: "Tina Hantel" },
+    { thema: "Rechnungen und Zahlungsabgleich", wer: "Jeanette Schlüter, Roswitha Mader" },
+    { thema: "Raumbuchungen", wer: "mitglieder@rotonda.de" }
+  ],
+
+  vorlagen: [
+    { id: "V1", name: "Absage vor dem Event",
+      wann: "Person sagt ihre Teilnahme ab, mehr als 48 Stunden vorher, nichts bezahlt oder Erstattung kein Thema.",
+      text: "Liebe Frau [Nachname],\n\nvielen Dank für Ihre Nachricht und die rechtzeitige Absage. Wir haben Sie von der Teilnehmerliste für [Eventname] am [Datum] genommen.\n\nSchade, dass es diesmal nicht klappt. Wir freuen uns, Sie bei einer unserer nächsten Veranstaltungen zu begrüßen.",
+      intern: ["Auf die Absagen-Liste in HubSpot setzen", "Bereits bezahlt? Dann Rückerstattung prüfen (V2)"] },
+
+    { id: "V2", name: "Storno mit Rückerstattung",
+      wann: "Person hat bezahlt und sagt mehr als 48 Stunden vorher ab, oder fragt nach Stornierung.",
+      text: "Lieber Herr [Nachname],\n\nvielen Dank für Ihre Nachricht. Da Sie mehr als 48 Stunden vor Beginn absagen, ist die Stornierung kostenfrei. Ich habe die Rückerstattung von [Betrag] veranlasst. Den Beleg finden Sie im Anhang, eine separate Stornorechnung erhalten Sie nicht.\n\nWir freuen uns, Sie bei einer unserer nächsten Veranstaltungen zu begrüßen.",
+      variante: "Innerhalb der 48 Stunden: 'Eine kostenfreie Stornierung ist bis 48 Stunden vor Beginn möglich, da wir die Plätze verbindlich für unsere Gäste reservieren. Ihre Absage kam innerhalb dieser Frist, deshalb können wir den Betrag leider nicht erstatten. Vielen Dank für Ihr Verständnis.'",
+      intern: ["Auf die Absagen-Liste setzen", "Rückerstattung veranlassen und Beleg/Gutschrift anhängen"] },
+
+    { id: "V3", name: "Kurzfristige Absage oder Krankheit",
+      wann: "Absage am Eventtag oder kurz vorher, Krankheit, persönlicher Grund.",
+      text: "Liebe Frau [Nachname],\n\nvielen Dank, dass Sie uns Bescheid geben. Wir wünschen Ihnen gute Besserung. Ich habe meine Kollegin [Name] informiert, sie meldet sich bei Bedarf persönlich bei Ihnen.\n\nWir freuen uns, Sie bald wieder bei uns zu begrüßen.",
+      intern: ["An die Eventverantwortliche weiterleiten", "Sie entscheidet über eine mögliche Ausfallpauschale"] },
+
+    { id: "V4", name: "Nicht-Mitglied möchte vorab eine Rechnung",
+      wann: "Gast fragt vor der Anmeldung nach einer Rechnung oder nach Zahlung auf Rechnung.",
+      text: "Sehr geehrter Herr [Nachname],\n\nvielen Dank für Ihr Interesse an [Eventname]. Als Gast melden Sie sich über Eventbrite an. Dort laufen auch Zahlung und Rechnungsstellung. Die Rechnung erhalten Sie nach der Zahlung automatisch von Eventbrite, eine Rechnung vorab können wir daher nicht ausstellen.\n\nBitte tragen Sie bei der Anmeldung Ihre Rechnungsdaten vollständig ein. Hier geht es zur Anmeldung: [Link]\n\nWir freuen uns auf Ihre Teilnahme.",
+      intern: [] },
+
+    { id: "V5", name: "Name oder Rechnungsdaten bei Eventbrite ändern",
+      wann: "Falscher Teilnehmername oder falsche Rechnungsdaten bei einer Eventbrite-Buchung.",
+      text: "Sehr geehrte Frau [Nachname],\n\nvielen Dank für Ihre Nachricht. Da Buchung und Rechnung über Eventbrite laufen, können Sie die Daten dort selbst ändern:\n\n1. Mit der E-Mail-Adresse der Bestellung bei Eventbrite anmelden\n2. Unter „Tickets“ die Bestellung aufrufen\n3. Über „Bearbeiten“ Namen oder Rechnungsdaten korrigieren\n4. Die aktualisierte Rechnung erneut herunterladen\n\nWird Ihnen die Bearbeitung nicht angezeigt, geben Sie uns bitte kurz Bescheid.",
+      intern: [] },
+
+    { id: "V6", name: "Ungültige Mitgliedsnummer",
+      wann: "Anmeldung mit einer Mitgliedsnummer, die nicht existiert.",
+      text: "Sehr geehrte Frau [Nachname],\n\nvielen Dank für Ihre Anmeldung zu [Eventname] am [Datum]. Bei der Prüfung ist uns aufgefallen, dass die angegebene Mitgliedsnummer [Nummer] nicht gültig ist.\n\nDamit Ihre Anmeldung bestehen bleibt, sende ich Ihnen gerne eine Rechnung über den Gästebeitrag von [Betrag]. So ersparen Sie sich eine Neuanmeldung. Falls Sie unter diesen Umständen nicht teilnehmen möchten, geben Sie mir bitte kurz Bescheid.\n\nAls Nicht-Mitglied können Sie bis zu dreimal an unseren Veranstaltungen teilnehmen. Bei Interesse an einer Mitgliedschaft stelle ich gerne den Kontakt zu meiner Kollegin her.",
+      intern: ["Rechnung über den Gästebeitrag erstellen, sobald die Person zustimmt"] },
+
+    { id: "V7", name: "Fremde Mitgliedsnummer angegeben",
+      wann: "Person nutzt die Mitgliedsnummer einer anderen Person, z. B. des Chefs oder Kollegen.",
+      text: "Sehr geehrte Frau [Nachname],\n\nvielen Dank für Ihre Anmeldung zu [Eventname] am [Datum]. Angegeben haben Sie die persönliche Mitgliedsnummer von [Name des Mitglieds]. Unsere Mitglieder erhalten einen vergünstigten Beitrag, die Nummer ist aber persönlich und nicht übertragbar.\n\nWir müssten Ihre Anmeldung daher auf den Gästepreis von [Betrag] anpassen (Mitgliederpreis: [Betrag]). Wenn Sie einverstanden sind, sende ich Ihnen den Link zur Anpassung. Bei Fragen erreichen Sie mich gerne auch telefonisch.\n\nIch freue mich auf Ihre Teilnahme.",
+      intern: ["Nach Zustimmung Zahlungslink zur Differenz schicken"] },
+
+    { id: "V8", name: "Nicht-Mitglied hat teilgenommen, Gebühr fehlt",
+      wann: "Nachberechnung nach einer Veranstaltung, an der ein Nicht-Mitglied ohne Zahlung teilgenommen hat.",
+      text: "Sehr geehrter Herr [Nachname],\n\nvielen Dank für Ihre Teilnahme an [Eventname]. Wir hoffen, Sie konnten gute Impulse mitnehmen.\n\nDa Sie als Nicht-Mitglied teilgenommen haben, berechnen wir der Richtigkeit halber die Teilnahmegebühr nach. Bitte nutzen Sie dafür innerhalb der nächsten drei Tage diesen Zahlungslink: [Zahlungslink]\n\nAls Nicht-Mitglied können Sie bis zu dreimal an unseren Veranstaltungen teilnehmen. Wir freuen uns auf Ihren nächsten Besuch.",
+      intern: ["Zahlungseingang nach drei Tagen prüfen"] },
+
+    { id: "V9", name: "No-Show ohne Absage (Ausfallpauschale)",
+      wann: "Person war angemeldet, ist nicht erschienen und hat nicht abgesagt.",
+      text: "Sehr geehrter Herr [Nachname],\n\nSie hatten sich für [Eventname] am [Datum] angemeldet, haben aber nicht teilgenommen und uns vorab keine Absage geschickt.\n\nDa die Plätze begrenzt sind und wir sie verbindlich reservieren, weisen wir bei der Anmeldung auf eine Ausfallpauschale von [Betrag] hin, wenn die Stornierungsfrist nicht eingehalten wird. Bitte nutzen Sie für den Ausgleich diesen Zahlungslink: [Zahlungslink]\n\nVielen Dank für Ihr Verständnis. Wir hoffen, Sie bei einer unserer nächsten Veranstaltungen begrüßen zu dürfen.",
+      intern: ["BCC an HubSpot", "Zahlungseingang prüfen"] },
+
+    { id: "V10", name: "Wie melde ich mich an?",
+      wann: "Anmeldung klappt nicht, Person weiß nicht wie, oder fragt nach Teilnahme bzw. Begleitperson.",
+      text: "Lieber Herr [Nachname],\n\nvielen Dank für Ihr Interesse an [Eventname]. Sie können sich direkt auf der Veranstaltungsseite anmelden: [Link]\n\nGanz unten auf der Seite finden Sie die Anmeldung für Mitglieder, für Nicht-Mitglieder und das Formular für Begleitpersonen. Falls es dabei hakt, melden Sie sich gerne bei uns.\n\nWir freuen uns auf Ihre Teilnahme.",
+      intern: [] },
+
+    { id: "V11", name: "Kurzfristige Teilnahme",
+      wann: "Person möchte noch am selben oder nächsten Tag dazukommen.",
+      text: "Liebe Frau [Nachname],\n\ngerne können Sie noch kurzfristig dazukommen. Bitte nutzen Sie dafür zeitnah diesen Zahlungslink: [Zahlungslink]\n\nSobald die Zahlung eingegangen ist, stehen Sie auf der Teilnehmerliste und erhalten die Teilnahme-Mail mit allen Details.\n\nWir freuen uns auf Sie.",
+      intern: ["Nach Zahlungseingang Teilnahme-Mail schicken lassen"] },
+
+    { id: "V12", name: "Rechnungsadresse ändern",
+      wann: "Firmenname, 'GmbH' oder Adresse auf der Rechnung fehlt oder ist falsch.",
+      text: "Liebe Frau [Nachname],\n\nvielen Dank für Ihre Nachricht. Wäre es für Sie in Ordnung, wenn wir [die Adresse / den Zusatz „GmbH“] handschriftlich mit Firmenstempel auf der Rechnung ergänzen? Und soll diese Rechnungsadresse künftig dauerhaft bei uns hinterlegt werden?\n\nNach Ihrer Rückmeldung erhalten Sie die angepasste Rechnung umgehend.",
+      intern: ["Rechnung anpassen", "Bei Zustimmung Adresse in HubSpot hinterlegen"] },
+
+    { id: "V13", name: "Rechnung ging an eine andere Person",
+      wann: "Assistenz oder Kollegin vermisst eine Rechnung, weil die angemeldete Person sie bekommen hat.",
+      text: "Liebe Frau [Nachname],\n\nvielen Dank für Ihre Nachricht. Sie haben [Name] mit seiner eigenen E-Mail-Adresse angemeldet. Deshalb ging die Rechnung direkt an ihn.\n\nUnter diesem Link können Sie die Rechnung ebenfalls einsehen und herunterladen: [Link]",
+      intern: [] },
+
+    { id: "V14", name: "Von der Warteliste nachgerückt",
+      wann: "Proaktive Mail: ein Platz ist frei geworden.",
+      text: "Liebe Frau [Nachname],\n\nwir freuen uns, Ihnen mitteilen zu können, dass wir Sie von der Warteliste auf die Gästeliste setzen konnten. Ihre Teilnahme ist damit verbindlich vorgemerkt:\n\n[Eventname]\n[Datum, Uhrzeit]\n[Ort]\n\nFalls Sie doch nicht teilnehmen können, geben Sie uns bitte bis 48 Stunden vorher Bescheid. Wir freuen uns auf Sie.",
+      intern: ["Auf die Teilnehmerliste setzen"] },
+
+    { id: "V15", name: "Aus dem Verteiler nehmen",
+      wann: "Person möchte keine Mails oder Einladungen mehr bekommen.",
+      text: "Liebe Frau [Nachname],\n\nvielen Dank für Ihre Nachricht. Wir haben Sie aus unserem Verteiler genommen. Sollten Sie dennoch eine Mail von uns erhalten, geben Sie uns bitte kurz Bescheid.\n\nWenn Sie später wieder Interesse an unseren Veranstaltungen haben, melden Sie sich gerne jederzeit.",
+      intern: ["Kontakt in HubSpot vom Marketing-Verteiler abmelden"] },
+
+    { id: "V16", name: "Zahlung noch nicht eingegangen",
+      wann: "Rückfrage zum Zahlungsstatus oder Zahlung fehlt.",
+      text: "Liebe Frau [Nachname],\n\nbisher ist Ihre Zahlung für [Eventname] noch nicht bei uns eingegangen. Würden Sie das bitte noch einmal prüfen? Hier finden Sie den Zahlungslink: [Zahlungslink]\n\nVielen Dank für Ihre Unterstützung.",
+      variante: "Nach Prüfung eingegangen: 'Ihre Zahlung ist eingegangen, vielen Dank. Entschuldigen Sie bitte das Hin und Her.'",
+      intern: ["Zahlungseingang in HubSpot prüfen"] }
+  ]
+};
+
+/* ===== ENDE WISSEN ===== */
+</script>
 <script>
 const $=id=>document.getElementById(id);
 const W=window.ROTONDA_WISSEN;
@@ -136,9 +281,7 @@ const KEY_NAME='rotonda_gemini_key';
 let last=null;
 
 // Initialisierung
-if(!W){setStatus('Die Wissensdatei (wissen.js) wurde nicht gefunden. Bitte im selben Ordner wie index.html ablegen.','err')}
-else{
-  $('standBadge').textContent='Wissensstand: '+W.stand+' · '+W.vorlagen.length+' Vorlagen';
+{
   W.vorlagen.forEach(v=>{const o=document.createElement('option');o.value=v.id;o.textContent=v.id+' · '+v.name;$('typ').appendChild(o)});
 }
 const savedKey=localStorage.getItem(KEY_NAME);
